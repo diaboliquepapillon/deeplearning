@@ -34,7 +34,8 @@ Open [http://localhost:3000](http://localhost:3000) and the demo at `/demo`.
 
 ## Deploy
 
-See [DEPLOY.md](./DEPLOY.md).
+- **Netlify:** [NETLIFY.md](./NETLIFY.md) (this repo includes `netlify.toml` + `@netlify/plugin-nextjs`).
+- **Vercel / other:** [DEPLOY.md](./DEPLOY.md).
 
 ## Key files
 

@@ -9,7 +9,7 @@ If you only have a minute, start with the **featured project** and the **archite
 **Next.js 14** helpdesk triage demo (Australian English UI): category, urgency, suggested reply, confidence-style scores, and next-step hints.
 
 - **Live flow:** the browser calls **`POST /api/analyse`**, which runs **Transformers.js** zero-shot classification on the server, with a **keyword fallback** if the model path fails.
-- **Docs:** [docs/helpdesk.md](docs/helpdesk.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+- **Docs:** [docs/helpdesk.md](docs/helpdesk.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/NETLIFY.md](docs/NETLIFY.md) · [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
 
 ```bash
 npm install
@@ -44,7 +44,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a diagram of how the pieces
 app/                 # Next.js App Router (Helpdesk)
 components/        # UI components
 lib/                 # API logic, analysers, types
-docs/                # Portfolio docs (helpdesk, deploy, architecture)
+netlify.toml         # Netlify build + Next.js adapter
+docs/                # Portfolio docs (helpdesk, deploy, Netlify, architecture)
 training/            # Notebooks & scripts (curated lab)
 inference/           # Inference write-ups
 container/           # Legacy NGC-oriented Docker context

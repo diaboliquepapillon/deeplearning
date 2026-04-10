@@ -1,6 +1,10 @@
 # Deploying AI Helpdesk Assistant
 
-## Vercel (recommended for the Next.js app)
+## Netlify
+
+See **[NETLIFY.md](./NETLIFY.md)** for `netlify.toml`, dashboard steps, and `HELP_DESK_USE_RULES_ONLY`.
+
+## Vercel
 
 1. Push this repository to GitHub.
 2. In [Vercel](https://vercel.com), import the project with **root directory** = repository root (where `package.json` lives).

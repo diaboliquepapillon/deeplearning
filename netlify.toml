@@ -1,0 +1,17 @@
+# Netlify + Next.js (App Router) via OpenNext adapter
+# https://docs.netlify.com/frameworks/next-js/overview/
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Local parity with `npm run dev` when using Netlify CLI
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
