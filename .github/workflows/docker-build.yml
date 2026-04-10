@@ -1,0 +1,33 @@
+# Build the canonical PyTorch + HF + DeepSpeed image (no registry push).
+name: Docker build (pytorch-deep-learning-containers)
+
+on:
+  push:
+    paths:
+      - "pytorch-deep-learning-containers/**"
+      - ".github/workflows/docker-build.yml"
+  pull_request:
+    paths:
+      - "pytorch-deep-learning-containers/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./pytorch-deep-learning-containers
+          file: ./pytorch-deep-learning-containers/Dockerfile
+          push: false
+          tags: |
+            philschmi/huggingface-pytorch:2.0.1-transformers4.30.2-deepspeed0.9.5-cuda11.8
+            philschmi/huggingface-pytorch:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

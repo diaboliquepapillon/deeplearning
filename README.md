@@ -1,30 +1,56 @@
-# Getting Started with Deep Learning with PyTorch and Hugging Face
+# Deep learning portfolio monorepo
 
-This repository contains instructions/examples/tutorials for getting started with Deep Learning using PyTorch and Hugging Face libraries like [transformers](https://huggingface.co/docs/transformers/index), [datasets](https://huggingface.co/docs/datasets/index).
+This repository brings together three strands of work: a **shippable web demo** (full-stack + lightweight ML on the server), a **curated training and inference lab** (Hugging Face, PyTorch, DeepSpeed), and **Docker images** for reproducible GPU environments.
 
-### Training Examples
+If you only have a minute, start with the **featured project** and the **architecture** diagram below.
 
-* [Fine-tune FLAN-T5 XL/XXL using DeepSpeed & Hugging Face Transformers](./training/deepseed-flan-t5-summarization.ipynb)
-* [Fine-tune FLAN-T5 for chat & dialogue summarization](./training/flan-t5-samsum-summarization.ipynb)
-* [Fine-tune Falcon 180B with DeepSpeed ZeRO, LoRA & Flash Attention](./training/deepseed-falcon-180b-lora-fa.ipynb)
-* [Getting started with Transformers and TPU using PyTorch](./training/accelerate-tpu-bert-text-classification.ipynb)
-* [Extended Guide: Instruction-tune Llama 2](./training/instruction-tune-llama-2-int4.ipynb)
-* [Quantize open LLMs using optimum and GPTQ](./training/optimize-llama-2-gptq.ipynb)
-* [Fine-tune Embedding models for RAG](./training/fine-tune-embedding-model-for-rag.ipynb)
-* [Fine-tune LLMs in 2024 with TRL](./training/fine-tune-llms-in-2024-with-trl.ipynb)
-* [Fine-tune LLMs in 2025](./training/fine-tune-llms-in-2025.ipynb)
-* [Fine-tune Multimodal LLMs with TRL](./training/fine-tune-multimodal-llms-with-trl.ipynb)
-* [RLHF in 2024 with DPO & Hugging Face](./training/dpo-align-llms-in-2024-with-trl.ipynb)
-* [Fine-tune Gemma with ChatML](./training/gemma-lora-example.ipynb)
-* [Efficiently scale distributed training with FSDP & Q-LoRA](./training/fsdp-qlora-distributed-llama3.ipynb)
-* [Fine-tune classifier with ModernBERT in 2025](./training/fine-tune-modern-bert-in-2025.ipynb)
-* [How to align open LLMs in 2025 with DPO & Hugging Face](https://github.com/philschmid/deep-learning-pytorch-huggingface/blob/main/training/rl-with-llms-in-2025-dpo.ipynb)
+## Featured project: AI Helpdesk Assistant
 
-### Inference Examples
+**Next.js 14** helpdesk triage demo (Australian English UI): category, urgency, suggested reply, confidence-style scores, and next-step hints.
 
-* [Text Generation Inference Examples](./inference/README.md)
-* [FP8 Inference Benchmarks](./inference/fp8-inference.md)
-* [Idefics Inference](./inference/idefics.md)
-* [Llama 2 Inference](./inference/llama-7b.md)
-* [Speculative Decoding](./inference/speculative.md)
-* [StarCoder GPTQ Inference](./inference/starcoder_gptq.md)
+- **Live flow:** the browser calls **`POST /api/analyse`**, which runs **Transformers.js** zero-shot classification on the server, with a **keyword fallback** if the model path fails.
+- **Docs:** [docs/helpdesk.md](docs/helpdesk.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) (demo: `/demo`).
+
+**Optional:** add screenshots under `docs/images/` and link them here for recruiters.
+
+## Training and inference lab
+
+Notebooks, configs, and guides for fine-tuning, alignment (DPO/GRPO), quantisation, and inference patterns.
+
+- **Index and “start here” path:** [training/README.md](training/README.md)
+- **Attribution:** most notebook material is **tutorial-style** and traces to public courses/repos (notably Philipp Schmid’s Hugging Face / PyTorch learning materials). Treat this folder as a **curated study lab**, not a claim of authorship for every notebook.
+
+## Containers (MLOps)
+
+| Location | Role |
+| --- | --- |
+| [pytorch-deep-learning-containers/](pytorch-deep-learning-containers/) | **Canonical** PyTorch **2.0.1** + CUDA **11.8** + Transformers **4.30.2** + DeepSpeed **0.9.5** image, Makefile, `validate_env.py`. CI: [.github/workflows/docker-build.yml](.github/workflows/docker-build.yml) (build only; base image is large). |
+| [container/](container/) | **Legacy / alternate** NGC-style Dockerfile and notes — see [container/README.md](container/README.md) for relationship |
+
+## Architecture (repo-wide)
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a diagram of how the pieces fit together.
+
+## Repository layout (short)
+
+```
+app/                 # Next.js App Router (Helpdesk)
+components/        # UI components
+lib/                 # API logic, analysers, types
+docs/                # Portfolio docs (helpdesk, deploy, architecture)
+training/            # Notebooks & scripts (curated lab)
+inference/           # Inference write-ups
+container/           # Legacy NGC-oriented Docker context
+pytorch-deep-learning-containers/   # Primary HF + PyTorch + DeepSpeed image
+```
+
+## Licence
+
+See [LICENSE](LICENSE). Respect upstream licences for third-party tutorial content bundled under `training/` and `inference/`.

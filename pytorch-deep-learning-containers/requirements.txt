@@ -1,0 +1,4 @@
+# PyTorch 2.0.1 + CUDA 11.8 is supplied by the base image (pytorch/pytorch:2.0.1-cuda11.8-cudnn8-devel).
+# Do not add torch here without --extra-index-url https://download.pytorch.org/whl/cu118
+transformers==4.30.2
+deepspeed==0.9.5
