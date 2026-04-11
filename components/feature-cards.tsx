@@ -1,13 +1,5 @@
 import { AlertTriangle, Layers3, MessageSquareText } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from "@/components/ui/card";
-
 const features = [
   {
     title: "Classify ticket type",
@@ -26,23 +18,29 @@ const features = [
   }
 ];
 
+/**
+ * Surfaces instead of stacked cards-on-cards (Impeccable: avoid nested card noise).
+ */
 export function FeatureCards() {
   return (
-    <section id="features" className="section-padding pt-0">
+    <section id="features" className="section-padding border-t border-border/60 bg-background pt-12 md:pt-16">
       <div className="container">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3 md:gap-8">
           {features.map((feature) => (
-            <Card key={feature.title}>
-              <CardHeader>
-                <feature.icon className="mb-3 h-6 w-6 text-slate-700" />
-                <CardTitle>{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-sm leading-6">
-                  {feature.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <div
+              key={feature.title}
+              className="motion-safe-transition rounded-2xl border border-border/90 bg-card p-7 shadow-soft hover:-translate-y-0.5 hover:shadow-lift motion-reduce:hover:translate-y-0"
+            >
+              <div className="mb-5 inline-flex rounded-xl bg-accent-muted/50 p-3 text-primary ring-1 ring-primary/10">
+                <feature.icon className="h-6 w-6" aria-hidden />
+              </div>
+              <h3 className="font-display text-xl font-medium tracking-tight text-foreground">
+                {feature.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted md:text-[0.9375rem]">
+                {feature.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>

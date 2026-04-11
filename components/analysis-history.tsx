@@ -16,7 +16,7 @@ export function AnalysisHistory({ items, onSelect }: AnalysisHistoryProps) {
       </CardHeader>
       <CardContent className="space-y-3">
         {items.length === 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm leading-relaxed text-muted">
             No analyses yet. Run an analysis to build your history.
           </p>
         ) : (
@@ -25,11 +25,11 @@ export function AnalysisHistory({ items, onSelect }: AnalysisHistoryProps) {
               key={item.id}
               type="button"
               onClick={() => onSelect(item)}
-              className="w-full rounded-lg border border-slate-200 p-3 text-left transition hover:bg-slate-50"
+              className="motion-safe-transition w-full rounded-xl border border-border/80 p-3 text-left hover:border-primary/20 hover:bg-accent-muted/15"
             >
-              <p className="line-clamp-2 text-sm text-slate-700">{item.ticketText}</p>
-              <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
-                <Clock3 className="h-3.5 w-3.5" />
+              <p className="line-clamp-2 text-sm leading-relaxed text-foreground">{item.ticketText}</p>
+              <div className="mt-2 flex items-center gap-2 text-xs text-muted">
+                <Clock3 className="h-3.5 w-3.5" aria-hidden />
                 {item.timestamp}
               </div>
             </button>

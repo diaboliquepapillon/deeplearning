@@ -90,10 +90,12 @@ export default function DemoPage() {
   };
 
   return (
-    <main className="min-h-screen">
-      <div className="container py-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-2xl font-semibold text-slate-900 md:text-3xl">Demo workspace</h1>
+    <main className="min-h-screen bg-background">
+      <div className="container py-10 md:py-12">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="font-display text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+            Demo workspace
+          </h1>
           <Button variant="outline" asChild>
             <Link href="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -102,15 +104,21 @@ export default function DemoPage() {
           </Button>
         </div>
 
-        <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-          Analysis runs on the server via <code className="rounded bg-slate-100 px-1">POST /api/analyse</code>
+        <div className="mb-6 rounded-2xl border border-border/90 bg-card p-4 text-sm leading-relaxed text-muted shadow-soft md:p-5">
+          Analysis runs on the server via{" "}
+          <code className="rounded-md bg-stone-200/60 px-1.5 py-0.5 font-mono text-xs text-foreground">
+            POST /api/analyse
+          </code>{" "}
           using Transformers.js zero-shot classification (falls back to keyword rules if the model
-          fails). Set <code className="rounded bg-slate-100 px-1">HELP_DESK_USE_RULES_ONLY=1</code> to
-          skip the model (e.g. small serverless limits).
+          fails). Set{" "}
+          <code className="rounded-md bg-stone-200/60 px-1.5 py-0.5 font-mono text-xs text-foreground">
+            HELP_DESK_USE_RULES_ONLY=1
+          </code>{" "}
+          to skip the model (e.g. small serverless limits).
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="space-y-6 lg:col-span-7">
             <TicketInputCard
               value={ticketText}
               onChange={setTicketText}
@@ -122,17 +130,22 @@ export default function DemoPage() {
             <ResultsCard analysis={analysis} loading={loading} onCopyResponse={copyResponse} />
           </div>
 
-          <div className="space-y-5 lg:col-span-5">
+          <div className="space-y-6 lg:col-span-5">
             <SampleTickets
               tickets={currentSamples}
               onSelectTicket={setTicketText}
               onTryAnother={tryAnotherSample}
             />
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-soft">
-              <h3 className="mb-3 text-sm font-semibold text-slate-900">Quick prompt ideas</h3>
-              <ul className="space-y-2 text-sm text-slate-600">
+            <div className="rounded-2xl border border-border/90 bg-card p-5 shadow-soft md:p-6">
+              <h3 className="mb-4 font-display text-base font-medium text-foreground">
+                Quick prompt ideas
+              </h3>
+              <ul className="space-y-2 text-sm text-muted">
                 {PROMPT_EXAMPLES.map((prompt) => (
-                  <li key={prompt} className="rounded-lg bg-slate-50 p-3">
+                  <li
+                    key={prompt}
+                    className="rounded-xl border border-border/60 bg-background/80 px-3 py-3 leading-relaxed"
+                  >
                     {prompt}
                   </li>
                 ))}

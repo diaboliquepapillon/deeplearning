@@ -12,9 +12,9 @@ export default function HomePage() {
     <main>
       <Navbar />
       <HeroSection />
-      <section className="pb-14">
-        <div className="container max-w-3xl text-center">
-          <p className="text-lg text-slate-600">
+      <section className="border-t border-border/60 bg-background pb-16 pt-12 md:pb-20 md:pt-16">
+        <div className="container max-w-2xl text-center">
+          <p className="text-lg leading-relaxed text-muted md:text-xl">
             AI Helpdesk Assistant is a triage-focused web app that categorises incoming support
             tickets, predicts urgency, and drafts a realistic first response for helpdesk teams.
           </p>
@@ -22,21 +22,20 @@ export default function HomePage() {
       </section>
       <FeatureCards />
       <HowItWorks />
-      <section id="built-with" className="section-padding">
-        <div className="container max-w-3xl space-y-6 text-center">
-          <h2 className="text-3xl font-semibold text-slate-900">Built with</h2>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {["Next.js 14", "TypeScript", "Tailwind CSS", "AI/NLP-ready architecture"].map(
-              (item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700"
-                >
+      <section id="built-with" className="section-padding border-t border-border/60 bg-card/40">
+        <div className="container max-w-2xl space-y-8 text-center">
+          <h2 className="font-display text-3xl font-medium tracking-tight text-foreground md:text-4xl">
+            Built with
+          </h2>
+          <ul className="flex flex-wrap items-center justify-center gap-3">
+            {["Next.js 14", "TypeScript", "Tailwind CSS", "AI-ready architecture"].map((item) => (
+              <li key={item}>
+                <span className="inline-block rounded-full border border-border bg-background px-5 py-2 text-sm font-medium text-foreground shadow-sm">
                   {item}
                 </span>
-              )
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
           <Button asChild size="lg">
             <Link href="/demo">Go to demo</Link>
           </Button>

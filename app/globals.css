@@ -2,10 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-background text-foreground antialiased;
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+/* Purposeful motion (Impeccable: avoid bounce/elastic) */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe-transition {
+    transition-property: transform, box-shadow, border-color, background-color, color;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-transition {
+    transition: none;
+  }
 }
 
 .section-padding {
   @apply py-16 md:py-24;
+}
+
+/* Soft top wash for hero depth without “AI slop” gradients */
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -40%, rgba(13, 148, 136, 0.09), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(28, 25, 23, 0.04), transparent 45%),
+    #f7f5f2;
 }

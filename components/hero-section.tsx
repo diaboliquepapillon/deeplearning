@@ -5,25 +5,25 @@ import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section className="section-padding">
+    <section className="hero-backdrop section-padding pb-20 md:pb-28">
       <div className="container">
-        <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1 text-sm text-slate-600">
-            <Sparkles className="h-4 w-4" />
+        <div className="mx-auto max-w-[40rem] space-y-8 text-center md:max-w-[44rem]">
+          <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/90 px-4 py-1.5 text-sm font-medium text-primary shadow-soft backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
             AI-powered support triage
-          </div>
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-900 md:text-6xl">
-            Resolve Helpdesk Tickets Faster with Smart Triage
-          </h1>
-          <p className="text-lg text-slate-600 md:text-xl">
-            Paste a support ticket and instantly see predicted ticket type, urgency, and a
-            professional suggested response.
           </p>
-          <div className="flex items-center justify-center gap-3">
+          <h1 className="font-display text-[2.125rem] font-medium leading-[1.12] tracking-tight text-foreground md:text-5xl lg:text-[3.25rem]">
+            Resolve helpdesk tickets faster with calm, clear triage
+          </h1>
+          <p className="mx-auto max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+            Paste a support ticket and see predicted type, urgency, and a professional suggested
+            response—without the noise.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Button asChild size="lg">
               <Link href="/demo">
                 Try the demo
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </Link>
             </Button>
           </div>

@@ -2,6 +2,10 @@
 
 A portfolio **Next.js 14** app that triages helpdesk-style tickets: predicted category, urgency, suggested reply, confidence-style scores, and a recommended next step. UI copy uses **Australian English** (`lang="en-AU"`).
 
+## Design
+
+Visual direction follows ideas from [Impeccable](https://github.com/pbakaus/impeccable) (distinctive typography instead of generic Inter, warm tinted neutrals, restrained teal accent, less nested “card soup”, purposeful motion with `prefers-reduced-motion` support).
+
 ## Architecture
 
 ```mermaid
