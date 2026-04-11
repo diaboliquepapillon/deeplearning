@@ -21,7 +21,7 @@ const config: Config = {
         display: ["var(--font-display)", "Georgia", "serif"]
       },
       colors: {
-        /* Warm canvas + ink (tinted neutrals — avoid pure gray/black) */
+        /* Warm canvas + ink (tinted neutrals; avoid pure gray/black) */
         background: "#f7f5f2",
         foreground: "#1c1917",
         card: "#fffcf9",

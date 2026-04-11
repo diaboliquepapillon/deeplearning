@@ -19,7 +19,7 @@ flowchart LR
   ml -->|on_failure| rules
 ```
 
-- **`POST /api/analyse`** — [`app/api/analyse/route.ts`](../app/api/analyse/route.ts) runs inference on the server.
+- **`POST /api/analyse`:** [`app/api/analyse/route.ts`](../app/api/analyse/route.ts) runs inference on the server.
 - **Default path:** [Transformers.js](https://github.com/xenova/transformers.js) zero-shot classification (`Xenova/mobilebert-uncased-mnli`) over the fixed ticket category labels.
 - **Fallback:** keyword rules in [`lib/rule-based-analyser.ts`](../lib/rule-based-analyser.ts) if the model fails to load or errors.
 - **Rules-only mode:** set `HELP_DESK_USE_RULES_ONLY=1` (useful for tight serverless limits or CI).

@@ -19,7 +19,7 @@ Then open Chrome DevTools → **Performance** → load the generated `*.cpuprofi
 | Case | Notes |
 | --- | --- |
 | Rule-based × 50k | Sub-millisecond per call; “no keyword” is slightly slower (full rule scan). |
-| Zero-shot **first** call | Model download (first time) + ONNX session + inference — slowest phase. |
+| Zero-shot **first** call | Model download (first time) + ONNX session + inference; slowest phase. |
 | Zero-shot **warm** calls | One shared `pipeline` instance; time is mostly **inference** (several hundred ms per request with 8 labels). |
 | Huge pasted ticket | Must stay within the model’s **512 token** limit. |
 

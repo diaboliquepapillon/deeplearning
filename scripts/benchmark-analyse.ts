@@ -39,14 +39,14 @@ async function main(): Promise<void> {
   for (let i = 0; i < nRules; i++) {
     analyseTicketRuleBased(noKeywordTicket);
   }
-  console.log(`Rule-based × ${nRules.toLocaleString()} (no category keyword — worst rule scan)`);
+  console.log(`Rule-based × ${nRules.toLocaleString()} (no category keyword, worst rule scan)`);
   console.log(`  total: ${ms(t)}  (~${((performance.now() - t) / nRules).toFixed(4)} ms / call)`);
 
   // --- ML: cold vs warm (singleton pipeline) ---
   clearMlClassifierCacheForTests();
   t = performance.now();
   await analyseTicketWithZeroShot(shortTicket);
-  console.log("\nZero-shot ML — first call in process (model load + inference)");
+  console.log("\nZero-shot ML: first call in process (model load + inference)");
   console.log(`  ${ms(t)}  ← typically the slowest case`);
 
   const warmRuns = 25;
@@ -55,13 +55,13 @@ async function main(): Promise<void> {
     await analyseTicketWithZeroShot(shortTicket);
   }
   const warmAvg = (performance.now() - t) / warmRuns;
-  console.log(`Zero-shot ML — next ${warmRuns} calls (reused pipeline)`);
+  console.log(`Zero-shot ML: next ${warmRuns} calls (reused pipeline)`);
   console.log(`  total: ${ms(t)}  (~${warmAvg.toFixed(2)} ms / call)`);
 
   // --- Pathological input length (should truncate for model) ---
   t = performance.now();
   await analyseTicketWithZeroShot(hugeTicket);
-  console.log(`\nZero-shot ML — ${hugeTicket.length.toLocaleString()} char ticket (truncated to ${MAX_TICKET_CHARS_FOR_MODEL} for model)`);
+  console.log(`\nZero-shot ML: ${hugeTicket.length.toLocaleString()} char ticket (truncated to ${MAX_TICKET_CHARS_FOR_MODEL} for model)`);
   console.log(`  ${ms(t)}`);
 
   console.log("\n=== Summary ===");

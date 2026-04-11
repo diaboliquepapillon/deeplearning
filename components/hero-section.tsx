@@ -17,7 +17,7 @@ export function HeroSection() {
           </h1>
           <p className="mx-auto max-w-xl text-lg leading-relaxed text-muted md:text-xl">
             Paste a support ticket and see predicted type, urgency, and a professional suggested
-            response—without the noise.
+            response, without the noise.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Button asChild size="lg">

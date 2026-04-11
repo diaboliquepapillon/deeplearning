@@ -1,10 +1,10 @@
 # Training lab (curated notebooks and scripts)
 
-This directory is a **curated learning lab** for Hugging Face Transformers, TRL, DeepSpeed, FSDP, quantisation, and related workflows. Many notebooks follow well-known public tutorials (for example Philipp Schmid’s [deep-learning-pytorch-huggingface](https://github.com/philschmid/deep-learning-pytorch-huggingface) ecosystem). Use them to **study and reproduce** experiments—not every file here is original research.
+This directory is a **curated learning lab** for Hugging Face Transformers, TRL, DeepSpeed, FSDP, quantisation, and related workflows. Many notebooks follow well-known public tutorials (for example Philipp Schmid’s [deep-learning-pytorch-huggingface](https://github.com/philschmid/deep-learning-pytorch-huggingface) ecosystem). Use them to **study and reproduce** experiments; not every file here is original research.
 
 ## Start here (one path)
 
-1. Ensure a Python environment with PyTorch and (for GPU notebooks) a suitable CUDA stack—or use the Docker image in [../pytorch-deep-learning-containers/README.md](../pytorch-deep-learning-containers/README.md).
+1. Ensure a Python environment with PyTorch and (for GPU notebooks) a suitable CUDA stack, or use the Docker image in [../pytorch-deep-learning-containers/README.md](../pytorch-deep-learning-containers/README.md).
 2. Open **`pytorch-2-0-bert-text-classification.ipynb`** for a relatively self-contained **classification** introduction, or **`flan-t5-samsum-summarization.ipynb`** for **seq2seq**.
 3. Read the matching sections in the Transformers docs for APIs you see in the notebook.
 
@@ -23,9 +23,9 @@ This directory is a **curated learning lab** for Hugging Face Transformers, TRL,
 
 ## Scripts and configs
 
-- **`scripts/`** — runnable entrypoints (DPO, DeepSpeed seq2seq, GRPO, etc.).
-- **`configs/`** — DeepSpeed and Accelerate YAML/JSON snippets for multi-GPU setups.
-- **`receipes/`** — YAML recipes (naming preserved from upstream).
+- **`scripts/`:** runnable entrypoints (DPO, DeepSpeed seq2seq, GRPO, etc.).
+- **`configs/`:** DeepSpeed and Accelerate YAML/JSON snippets for multi-GPU setups.
+- **`receipes/`:** YAML recipes (naming preserved from upstream).
 
 ## Attribution
 

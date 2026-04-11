@@ -10,7 +10,7 @@ See **[NETLIFY.md](./NETLIFY.md)** for `netlify.toml`, dashboard steps, and `HEL
 2. In [Vercel](https://vercel.com), import the project with **root directory** = repository root (where `package.json` lives).
 3. Build command: `npm run build`, output: Next.js default.
 4. **Environment variables**
-   - `HELP_DESK_USE_RULES_ONLY=1` — recommended for **Hobby** tier: avoids large model download and long cold starts on the serverless function. The demo still behaves realistically using the keyword engine.
+   - `HELP_DESK_USE_RULES_ONLY=1`: recommended for **Hobby** tier (avoids large model download and long cold starts on the serverless function). The demo still behaves realistically using the keyword engine.
    - Omit it (or set to `0`) on a **Pro** plan or a **Node server** if you want Transformers.js zero-shot on the server (first request may be slow while weights cache).
 
 5. Deploy. Set the live URL in your GitHub repository **Website** field for your portfolio.

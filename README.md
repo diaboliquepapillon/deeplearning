@@ -32,7 +32,7 @@ Notebooks, configs, and guides for fine-tuning, alignment (DPO/GRPO), quantisati
 | Location | Role |
 | --- | --- |
 | [pytorch-deep-learning-containers/](pytorch-deep-learning-containers/) | **Canonical** PyTorch **2.0.1** + CUDA **11.8** + Transformers **4.30.2** + DeepSpeed **0.9.5** image, Makefile, `validate_env.py`. CI: [.github/workflows/docker-build.yml](.github/workflows/docker-build.yml) (build only; base image is large). |
-| [container/](container/) | **Legacy / alternate** NGC-style Dockerfile and notes — see [container/README.md](container/README.md) for relationship |
+| [container/](container/) | **Legacy / alternate** NGC-style Dockerfile and notes; see [container/README.md](container/README.md) for relationship |
 
 ## Architecture (repo-wide)
 
